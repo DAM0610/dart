@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e0e0e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Dart">
+  <title>Dart</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230e0e0e'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23f2f2f2' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23f2f2f2'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #0e0e0e;
+      --text: #f2f2f2;
+      --text-2: rgba(242, 242, 242, 0.6);
+      --text-3: rgba(242, 242, 242, 0.4);
+      --line: rgba(242, 242, 242, 0.15);
+      --line-strong: rgba(242, 242, 242, 0.3);
+      --fill: rgba(242, 242, 242, 0.12);
+      --fill-on: #f2f2f2;
+      --on-fill: #0e0e0e;
+      --danger: #f07470;
+      --success: #7dcb8f;
+      --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      min-height: 100%;
+    }
+    body {
+      padding: max(16px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+    }
+    #app {
+      width: 100%;
+      max-width: 28em;
+      margin: 0 auto;
+    }
+    h1, p { margin: 0; }
+    .eyebrow {
+      font-size: 11px;
+      line-height: 16px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-3);
+    }
+    .title {
+      font-size: 30px;
+      line-height: 36px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .sub {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--text-2);
+      margin-top: 8px;
+    }
+    .caption { font-size: 11px; line-height: 16px; color: var(--text-3); }
+    .hr { border: none; border-top: 1px solid var(--line); margin: 16px 0; }
+    .row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .field { flex: 1 1 140px; min-width: 0; }
+    label.field span, .label {
+      display: block;
+      font-size: 11px;
+      line-height: 16px;
+      color: var(--text-3);
+      margin-bottom: 4px;
+    }
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      min-height: 48px;
+      padding: 8px 0;
+      border: none;
+      border-bottom: 1px solid var(--line-strong);
+      border-radius: 0;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 20px;
+      line-height: 26px;
+      outline: none;
+      -webkit-appearance: none;
+    }
+    input::placeholder { color: var(--text-3); }
+    .seg {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    button:disabled { opacity: 0.4; cursor: default; }
+    .btn {
+      min-height: 48px;
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--fill);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 500;
+    }
+    .btn.primary {
+      background: var(--fill-on);
+      color: var(--on-fill);
+      border-color: var(--fill-on);
+    }
+    .btn.active {
+      background: var(--fill-on);
+      color: var(--on-fill);
+      border-color: var(--fill-on);
+    }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .pad-3, .pad-5 {
+      display: grid;
+      gap: 8px;
+    }
+    .pad-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pad-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 12px; }
+    .pad-3.special { margin-top: 8px; }
+    .mult { margin-top: 20px; }
+    .key {
+      min-height: 54px;
+      padding: 8px 4px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--fill);
+      color: var(--text);
+      font-size: 22px;
+      line-height: 26px;
+      font-weight: 500;
+    }
+    .key.active {
+      background: var(--fill-on);
+      color: var(--on-fill);
+      border-color: var(--line-strong);
+    }
+    .scores {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .score-name { font-size: 14px; line-height: 20px; color: var(--text-3); }
+    .score-name.on { color: var(--text); font-weight: 600; }
+    .score-val {
+      font-size: 56px;
+      line-height: 64px;
+      letter-spacing: -0.03em;
+      font-weight: 600;
+      color: var(--text-2);
+    }
+    .score-val.on { color: var(--text); }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .turn-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .darts { font-size: 20px; line-height: 26px; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .darts .empty { color: var(--text-3); margin-right: 12px; }
+    .darts .hit { margin-right: 12px; }
+    .turn-total { font-size: 20px; line-height: 26px; color: var(--text-2); }
+    .bust {
+      font-size: 20px;
+      line-height: 26px;
+      font-weight: 600;
+      color: var(--danger);
+      margin-top: 8px;
+    }
+    .win { font-size: 24px; line-height: 30px; font-weight: 600; color: var(--success); }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .switch {
+      position: relative;
+      width: 48px;
+      height: 28px;
+      border: none;
+      border-radius: 9999px;
+      background: var(--fill);
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .switch.on { background: var(--fill-on); }
+    .switch i {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--text-2);
+      display: block;
+    }
+    .switch.on i { left: 23px; background: var(--on-fill); }
+    .hint { font-size: 14px; line-height: 20px; color: var(--text-3); margin-top: 8px; }
+    .mt-20 { margin-top: 20px; }
+    .mt-28 { margin-top: 28px; }
+    .error { color: var(--danger); margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    const STORE = "dart-scoreboard-v1";
+
+    function makeDart(mult, num) {
+      if (num === 0) return { value: 0, label: "Miss", isDouble: false };
+      if (num === 25) return { value: 25, label: "25", isDouble: false };
+      if (num === 50) return { value: 50, label: "Bull", isDouble: true };
+      const value = mult * num;
+      const prefix = mult === 3 ? "T" : mult === 2 ? "D" : "";
+      return { value: value, label: prefix + String(num), isDouble: mult === 2 };
+    }
+
+    function applyDart(score, dart, doubleOut) {
+      const next = score - dart.value;
+      if (next < 0) return { kind: "bust" };
+      if (next === 0) {
+        if (doubleOut && !dart.isDouble) return { kind: "bust" };
+        return { kind: "win" };
+      }
+      if (doubleOut && next === 1) return { kind: "bust" };
+      return { kind: "ok", score: next };
+    }
+
+    function canFinish(score, doubleOut) {
+      if (score === 50) return true;
+      if (doubleOut) return score >= 2 && score <= 40 && score % 2 === 0;
+      if (score === 25) return true;
+      if (score >= 1 && score <= 20) return true;
+      if (score >= 2 && score <= 40 && score % 2 === 0) return true;
+      if (score >= 3 && score <= 60 && score % 3 === 0) return true;
+      return false;
+    }
+
+    function finishLabel(score, doubleOut) {
+      if (score === 50) return "Bull";
+      if (doubleOut) return "D" + String(score / 2);
+      if (score === 25) return "25";
+      if (score >= 1 && score <= 20) return String(score);
+      if (score >= 3 && score <= 60 && score % 3 === 0) return "T" + String(score / 3);
+      if (score >= 2 && score <= 40 && score % 2 === 0) return "D" + String(score / 2);
+      return String(score);
+    }
+
+    const BUILD_DARTS = (function () {
+      const list = [];
+      for (let n = 20; n >= 1; n--) list.push({ value: 3 * n, label: "T" + n });
+      list.push({ value: 25, label: "25" });
+      for (let n = 20; n >= 1; n--) list.push({ value: 2 * n, label: "D" + n });
+      list.push({ value: 50, label: "Bull" });
+      for (let n = 20; n >= 1; n--) list.push({ value: n, label: String(n) });
+      return list;
+    })();
+
+    function checkoutHint(score, doubleOut) {
+      if (score <= 0 || score > 170) return null;
+      if (canFinish(score, doubleOut)) return finishLabel(score, doubleOut);
+      for (let i = 0; i < BUILD_DARTS.length; i++) {
+        const a = BUILD_DARTS[i];
+        const left = score - a.value;
+        if (left > 0 && canFinish(left, doubleOut)) return a.label + "  " + finishLabel(left, doubleOut);
+      }
+      for (let i = 0; i < BUILD_DARTS.length; i++) {
+        const a = BUILD_DARTS[i];
+        for (let j = 0; j < BUILD_DARTS.length; j++) {
+          const b = BUILD_DARTS[j];
+          const left = score - a.value - b.value;
+          if (left > 0 && canFinish(left, doubleOut)) {
+            return a.label + "  " + b.label + "  " + finishLabel(left, doubleOut);
+          }
+        }
+      }
+      return null;
+    }
+
+    function average(points, darts) {
+      if (darts <= 0) return "–";
+      return ((points / darts) * 3).toFixed(1);
+    }
+
+    function other(i) { return i === 0 ? 1 : 0; }
+
+    function cloneGame(game) {
+      return {
+        phase: game.phase,
+        startScore: game.startScore,
+        doubleOut: game.doubleOut,
+        names: [game.names[0], game.names[1]],
+        scores: [game.scores[0], game.scores[1]],
+        legs: [game.legs[0], game.legs[1]],
+        points: [game.points[0], game.points[1]],
+        dartsThrown: [game.dartsThrown[0], game.dartsThrown[1]],
+        current: game.current,
+        legStarter: game.legStarter,
+        turnStart: game.turnStart,
+        turnDarts: game.turnDarts.map(function (d) { return { value: d.value, label: d.label, isDouble: d.isDouble }; }),
+        multiplier: game.multiplier,
+        note: game.note,
+        winner: game.winner,
+        remainInputs: [game.remainInputs[0], game.remainInputs[1]],
+        setupCurrent: game.setupCurrent,
+        setupError: game.setupError
+      };
+    }
+
+    function initialGame() {
+      return {
+        phase: "setup",
+        startScore: 501,
+        doubleOut: false,
+        names: ["Adam", "Jacob"],
+        scores: [501, 501],
+        legs: [0, 0],
+        points: [0, 0],
+        dartsThrown: [0, 0],
+        current: 0,
+        legStarter: 0,
+        turnStart: 501,
+        turnDarts: [],
+        multiplier: 1,
+        note: null,
+        winner: null,
+        remainInputs: ["", ""],
+        setupCurrent: 0,
+        setupError: null
+      };
+    }
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORE);
+        if (!raw) return { game: initialGame(), history: [] };
+        const data = JSON.parse(raw);
+        if (!data || !data.game) return { game: initialGame(), history: [] };
+        const g = data.game;
+        if (g.startScore !== 301 && g.startScore !== 501 && g.startScore !== 500) {
+          return { game: initialGame(), history: [] };
+        }
+        if (g.phase !== "setup" && g.phase !== "play" && g.phase !== "won") {
+          return { game: initialGame(), history: [] };
+        }
+        if (!g.remainInputs) g.remainInputs = ["", ""];
+        if (g.setupCurrent !== 0 && g.setupCurrent !== 1) g.setupCurrent = 0;
+        if (g.setupError === undefined) g.setupError = null;
+        return { game: g, history: Array.isArray(data.history) ? data.history.slice(-100) : [] };
+      } catch (e) {
+        return { game: initialGame(), history: [] };
+      }
+    }
+
+    function saveStore() {
+      try {
+        localStorage.setItem(STORE, JSON.stringify({ game: game, history: history.slice(-100) }));
+      } catch (e) { /* ignore */ }
+    }
+
+    function esc(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    var stored = loadStore();
+    var game = stored.game;
+    var history = stored.history;
+
+    function snapshot() {
+      history = history.concat([cloneGame(game)]).slice(-100);
+    }
+
+    function parseRemain(raw, fallback) {
+      var t = String(raw || "").trim();
+      if (t === "") return { ok: true, value: fallback, used: false };
+      if (!/^\d+$/.test(t)) return { ok: false };
+      return { ok: true, value: parseInt(t, 10), used: true };
+    }
+
+    function startMatch() {
+      var a = (game.names[0] || "").trim() || "Adam";
+      var b = (game.names[1] || "").trim() || "Jacob";
+      var r0 = parseRemain(game.remainInputs[0], game.startScore);
+      var r1 = parseRemain(game.remainInputs[1], game.startScore);
+      if (!r0.ok || !r1.ok) {
+        game.setupError = "Skriv en hel score, eller lad feltet stå tomt.";
+        render();
+        return;
+      }
+      if (r0.value < 0 || r1.value < 0) {
+        game.setupError = "Score kan ikke være negativ.";
+        render();
+        return;
+      }
+      var current = game.setupCurrent === 1 ? 1 : 0;
+      history = [];
+      game.names = [a, b];
+      game.phase = "play";
+      game.scores = [r0.value, r1.value];
+      game.legs = [0, 0];
+      game.points = [0, 0];
+      game.dartsThrown = [0, 0];
+      game.current = current;
+      game.legStarter = current;
+      game.turnStart = game.scores[current];
+      game.turnDarts = [];
+      game.multiplier = 1;
+      game.note = null;
+      game.winner = null;
+      game.setupError = null;
+      saveStore();
+      render();
+    }
+
+    function newLeg() {
+      var starter = other(game.legStarter);
+      history = [];
+      game.phase = "play";
+      game.scores = [game.startScore, game.startScore];
+      game.current = starter;
+      game.legStarter = starter;
+      game.turnStart = game.startScore;
+      game.turnDarts = [];
+      game.multiplier = 1;
+      game.note = null;
+      game.winner = null;
+      saveStore();
+      render();
+    }
+
+    function toSetup() {
+      history = [];
+      game.phase = "setup";
+      game.scores = [game.startScore, game.startScore];
+      game.legs = [0, 0];
+      game.points = [0, 0];
+      game.dartsThrown = [0, 0];
+      game.current = 0;
+      game.legStarter = 0;
+      game.turnStart = game.startScore;
+      game.turnDarts = [];
+      game.multiplier = 1;
+      game.note = null;
+      game.winner = null;
+      game.remainInputs = ["", ""];
+      game.setupCurrent = 0;
+      game.setupError = null;
+      saveStore();
+      render();
+    }
+
+    function throwDart(num) {
+      if (game.phase !== "play") return;
+      snapshot();
+      var dart = makeDart(game.multiplier, num);
+      var i = game.current;
+      var result = applyDart(game.scores[i], dart, game.doubleOut);
+      var thrown = [game.dartsThrown[0], game.dartsThrown[1]];
+      thrown[i] = thrown[i] + 1;
+      var turnTotal = game.turnDarts.reduce(function (sum, d) { return sum + d.value; }, 0);
+
+      if (result.kind === "bust") {
+        var pointsB = [game.points[0], game.points[1]];
+        pointsB[i] = pointsB[i] - turnTotal;
+        var nextB = other(i);
+        var scoresB = i === 0 ? [game.turnStart, game.scores[1]] : [game.scores[0], game.turnStart];
+        game.scores = scoresB;
+        game.points = pointsB;
+        game.dartsThrown = thrown;
+        game.current = nextB;
+        game.turnStart = game.scores[nextB];
+        game.turnDarts = [];
+        game.multiplier = 1;
+        game.note = "Bust!";
+        game.winner = null;
+        saveStore();
+        render();
+        return;
+      }
+
+      var points = [game.points[0], game.points[1]];
+      points[i] = points[i] + dart.value;
+      var nextScore = result.kind === "win" ? 0 : result.score;
+      var scores = i === 0 ? [nextScore, game.scores[1]] : [game.scores[0], nextScore];
+      var turnDarts = game.turnDarts.concat([dart]);
+
+      if (result.kind === "win") {
+        var legs = [game.legs[0], game.legs[1]];
+        legs[i] = legs[i] + 1;
+        game.phase = "won";
+        game.scores = scores;
+        game.legs = legs;
+        game.points = points;
+        game.dartsThrown = thrown;
+        game.turnDarts = turnDarts;
+        game.multiplier = 1;
+        game.note = null;
+        game.winner = i;
+        saveStore();
+        render();
+        return;
+      }
+
+      if (turnDarts.length >= 3) {
+        var next = other(i);
+        game.scores = scores;
+        game.points = points;
+        game.dartsThrown = thrown;
+        game.current = next;
+        game.turnStart = scores[next];
+        game.turnDarts = [];
+        game.multiplier = 1;
+        game.note = null;
+        saveStore();
+        render();
+        return;
+      }
+
+      game.scores = scores;
+      game.points = points;
+      game.dartsThrown = thrown;
+      game.turnDarts = turnDarts;
+      game.multiplier = 1;
+      game.note = null;
+      saveStore();
+      render();
+    }
+
+    function endTurn() {
+      if (game.phase !== "play") return;
+      snapshot();
+      var next = other(game.current);
+      game.current = next;
+      game.turnStart = game.scores[next];
+      game.turnDarts = [];
+      game.multiplier = 1;
+      game.note = null;
+      saveStore();
+      render();
+    }
+
+    function undo() {
+      if (history.length === 0) return;
+      game = cloneGame(history[history.length - 1]);
+      history = history.slice(0, -1);
+      saveStore();
+      render();
+    }
+
+    function restoreFocus(active) {
+      if (!active) return;
+      var el = document.getElementById(active.id);
+      if (!el || typeof el.focus !== "function") return;
+      el.focus();
+      if (typeof el.setSelectionRange === "function" && active.start != null) {
+        try { el.setSelectionRange(active.start, active.end); } catch (e) { /* ignore */ }
+      }
+    }
+
+    function renderSetup() {
+      var err = game.setupError ? '<p class="caption error">' + esc(game.setupError) + "</p>" : "";
+      return (
+        '<p class="eyebrow">Dart</p>' +
+        '<p class="title">Nyt spil</p>' +
+        '<p class="sub">Tast hver pil med enkelt, dobbelt eller trippel. Vil I fortsætte midt i et leg, så skriv den nuværende rest-score og vælg, hvis tur det er.</p>' +
+        '<hr class="hr">' +
+        '<p class="caption" style="margin-bottom:8px">Spillere</p>' +
+        '<div class="row">' +
+          '<label class="field"><span>Spiller 1</span>' +
+            '<input id="name-0" type="text" value="' + esc(game.names[0]) + '" placeholder="Navn">' +
+            '<span style="margin-top:12px">Nuværende score</span>' +
+            '<input id="remain-0" type="text" inputmode="numeric" pattern="[0-9]*" value="' + esc(game.remainInputs[0]) + '" placeholder="fx 405">' +
+          "</label>" +
+          '<label class="field"><span>Spiller 2</span>' +
+            '<input id="name-1" type="text" value="' + esc(game.names[1]) + '" placeholder="Navn">' +
+            '<span style="margin-top:12px">Nuværende score</span>' +
+            '<input id="remain-1" type="text" inputmode="numeric" pattern="[0-9]*" value="' + esc(game.remainInputs[1]) + '" placeholder="fx 382">' +
+          "</label>" +
+        "</div>" +
+        '<p class="caption" style="margin:20px 0 10px">Startscore</p>' +
+        '<div class="seg">' +
+          [301, 501, 500].map(function (n) {
+            return '<button type="button" class="btn' + (game.startScore === n ? " active" : "") + '" data-act="startscore" data-val="' + n + '">' + n + "</button>";
+          }).join("") +
+        "</div>" +
+        '<p class="caption" style="margin:20px 0 10px">Næste tur</p>' +
+        '<div class="seg" style="grid-template-columns:repeat(2, minmax(0, 1fr))">' +
+          '<button type="button" class="btn' + (game.setupCurrent === 0 ? " active" : "") + '" data-act="who" data-val="0">' + esc((game.names[0] || "").trim() || "Spiller 1") + "</button>" +
+          '<button type="button" class="btn' + (game.setupCurrent === 1 ? " active" : "") + '" data-act="who" data-val="1">' + esc((game.names[1] || "").trim() || "Spiller 2") + "</button>" +
+        "</div>" +
+        '<p class="caption hint">Lad scorefelterne stå tomme for at starte fra ' + game.startScore + ". Hvis I er midt i et leg, så skriv rest-scoren, og vælg den, der skal kaste nu.</p>" +
+        '<div class="toggle-row">' +
+          '<span>Double out</span>' +
+          '<button type="button" class="switch' + (game.doubleOut ? " on" : "") + '" data-act="double" aria-pressed="' + (game.doubleOut ? "true" : "false") + '"><i></i></button>' +
+        "</div>" +
+        '<p class="caption hint">' + (game.doubleOut ? "I skal afslutte på en double eller bull." : "I skal bare ramme præcis 0. Nemmest at spille.") + "</p>" +
+        err +
+        '<div class="mt-28"><button type="button" class="btn primary" data-act="start" style="width:100%">Start</button></div>'
+      );
+    }
+
+    function renderPlay() {
+      var playing = game.phase === "play";
+      var slots = [game.turnDarts[0] || null, game.turnDarts[1] || null, game.turnDarts[2] || null];
+      var turnTotal = game.turnDarts.reduce(function (sum, d) { return sum + d.value; }, 0);
+      var hint = playing ? checkoutHint(game.scores[game.current], game.doubleOut) : null;
+      var winnerName = game.winner !== null ? game.names[game.winner] : "";
+
+      var scoresHtml = [0, 1].map(function (i) {
+        var on = playing && game.current === i;
+        return (
+          "<div>" +
+            '<p class="score-name' + (on ? " on" : "") + '">' + esc(game.names[i]) + "</p>" +
+            '<p class="score-val' + (on ? " on" : "") + '">' + game.scores[i] + "</p>" +
+            '<p class="caption">Snit ' + average(game.points[i], game.dartsThrown[i]) + "</p>" +
+          "</div>"
+        );
+      }).join("");
+
+      var mid;
+      if (game.phase === "won") {
+        var last = game.turnDarts.length > 0 ? " · " + game.turnDarts.map(function (d) { return d.label; }).join("  ") : "";
+        mid =
+          '<p class="win">' + esc(winnerName) + " vinder!</p>" +
+          '<p class="sub">Leg ' + game.legs[0] + "–" + game.legs[1] + last + "</p>" +
+          '<div class="actions">' +
+            '<button type="button" class="btn primary" data-act="newleg">Nyt leg</button>' +
+            '<button type="button" class="btn" data-act="setup">Nyt sæt</button>' +
+            '<button type="button" class="btn" data-act="undo"' + (history.length === 0 ? " disabled" : "") + ">Fortryd</button>" +
+          "</div>";
+      } else {
+        mid =
+          "<p style=\"font-size:16px;line-height:24px;font-weight:500\">" + esc(game.names[game.current]) + "s tur</p>" +
+          '<div class="turn-line">' +
+            '<p class="darts">' + slots.map(function (d) {
+              return d ? '<span class="hit">' + esc(d.label) + "</span>" : '<span class="empty">·</span>';
+            }).join("") + "</p>" +
+            '<p class="turn-total">' + turnTotal + "</p>" +
+          "</div>" +
+          (game.note ? '<p class="bust">' + esc(game.note) + "</p>" : "") +
+          (hint && !game.note ? '<p class="hint">Checkout  ' + esc(hint) + "</p>" : "");
+      }
+
+      var pad = "";
+      if (playing) {
+        var nums = "";
+        for (var n = 1; n <= 20; n++) {
+          nums += '<button type="button" class="key" data-act="dart" data-val="' + n + '">' + n + "</button>";
+        }
+        pad =
+          '<div class="pad-3 mult">' +
+            '<button type="button" class="key' + (game.multiplier === 1 ? " active" : "") + '" data-act="mult" data-val="1">Enkelt</button>' +
+            '<button type="button" class="key' + (game.multiplier === 2 ? " active" : "") + '" data-act="mult" data-val="2">Dobbelt</button>' +
+            '<button type="button" class="key' + (game.multiplier === 3 ? " active" : "") + '" data-act="mult" data-val="3">Trippel</button>' +
+          "</div>" +
+          '<div class="pad-5">' + nums + "</div>" +
+          '<div class="pad-3 special">' +
+            '<button type="button" class="key" data-act="dart" data-val="25">25</button>' +
+            '<button type="button" class="key" data-act="dart" data-val="50">Bull</button>' +
+            '<button type="button" class="key" data-act="dart" data-val="0">Miss</button>' +
+          "</div>" +
+          '<div class="actions">' +
+            '<button type="button" class="btn" data-act="undo"' + (history.length === 0 ? " disabled" : "") + ">Fortryd</button>" +
+            '<button type="button" class="btn primary" data-act="next">Næste</button>' +
+          "</div>" +
+          '<div class="toggle-row">' +
+            "<span>Double out</span>" +
+            '<button type="button" class="switch' + (game.doubleOut ? " on" : "") + '" data-act="double" aria-pressed="' + (game.doubleOut ? "true" : "false") + '"><i></i></button>' +
+          "</div>";
+      }
+
+      return (
+        '<div class="head">' +
+          '<p class="eyebrow">' + game.startScore + " dart" + (game.doubleOut ? " · double out" : "") + "</p>" +
+          '<p class="caption">Leg ' + game.legs[0] + "–" + game.legs[1] + "</p>" +
+        "</div>" +
+        '<div class="scores">' + scoresHtml + "</div>" +
+        '<hr class="hr">' +
+        mid +
+        pad
+      );
+    }
+
+    function render() {
+      var active = null;
+      var ae = document.activeElement;
+      if (ae && ae.id && (ae.tagName === "INPUT")) {
+        active = { id: ae.id, start: ae.selectionStart, end: ae.selectionEnd };
+      }
+      document.getElementById("app").innerHTML = game.phase === "setup" ? renderSetup() : renderPlay();
+      restoreFocus(active);
+    }
+
+    document.getElementById("app").addEventListener("click", function (e) {
+      var t = e.target.closest("[data-act]");
+      if (!t) return;
+      var act = t.getAttribute("data-act");
+      var val = t.getAttribute("data-val");
+      if (act === "startscore") {
+        var n = Number(val);
+        game.startScore = n;
+        game.setupError = null;
+        saveStore();
+        render();
+      } else if (act === "who") {
+        game.setupCurrent = Number(val) === 1 ? 1 : 0;
+        game.setupError = null;
+        saveStore();
+        render();
+      } else if (act === "double") {
+        game.doubleOut = !game.doubleOut;
+        saveStore();
+        render();
+      } else if (act === "start") {
+        startMatch();
+      } else if (act === "mult") {
+        game.multiplier = Number(val);
+        saveStore();
+        render();
+      } else if (act === "dart") {
+        throwDart(Number(val));
+      } else if (act === "next") {
+        endTurn();
+      } else if (act === "undo") {
+        undo();
+      } else if (act === "newleg") {
+        newLeg();
+      } else if (act === "setup") {
+        toSetup();
+      }
+    });
+
+    document.getElementById("app").addEventListener("input", function (e) {
+      var t = e.target;
+      if (!t || !t.id) return;
+      if (t.id === "name-0") game.names[0] = t.value;
+      else if (t.id === "name-1") game.names[1] = t.value;
+      else if (t.id === "remain-0") game.remainInputs[0] = t.value;
+      else if (t.id === "remain-1") game.remainInputs[1] = t.value;
+      else return;
+      game.setupError = null;
+      saveStore();
+    });
+
+    render();
+  </script>
+</body>
+</html>
